@@ -7,6 +7,9 @@ export async function getStaticPaths() {
 }
 const { event } = Astro.props;
 const { Content } = await render(event);
+const heroes = await getCollection("heroes", ({ data }) => !data.draft);
+const heroById = new Map(heroes.map((hero) => [hero.id, hero]));
+const relatedHeroes = event.data.participants.map((slug) => heroById.get(slug)).filter(Boolean);
 ---
 <BaseLayout title={`${event.data.title}｜草根百科`} description={event.data.summary}>
   <article class="prose">
@@ -14,7 +17,12 @@ const { Content } = await render(event);
     <h1 class="page-title">{event.data.title}</h1>
     <p class="meta">{event.data.category}{event.data.date ? ` · ${event.data.date}` : ""}</p>
     <p class="intro">{event.data.summary}</p>
-    <div class="notice">事件记录应尽量引用原始材料和可靠公开来源，并注明信息更新时间。涉及争议时，应呈现相关方回应。</div>
+    {relatedHeroes.length > 0 && <section class="event-related">
+      <h2>相关人物</h2>
+      <ul>{relatedHeroes.map((hero) => <li><a href={`/heroes/${hero.id}/`}>{hero.data.name}{hero.data.nickname ? `（${hero.data.nickname}）` : ""}</a></li>)}</ul>
+    </section>}
+    <div class="notice">阅读提示：本档案尽量区分当事人陈述、媒体调查、官方通报与司法结论。报道中的阶段性信息不代表案件已有最终结论；涉及个人隐私的信息不予公开。</div>
     <Content />
+    <p class="correction-note">发现事实错误、资料更新或来源失效？请通过 <a href="https://github.com/ziliudi/caogenbaike/issues">GitHub 提交纠错</a>，并尽量附上可核验的公开来源。</p>
   </article>
 </BaseLayout>
