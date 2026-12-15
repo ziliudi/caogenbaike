@@ -78,7 +78,7 @@ draft: false
 ## 平台账号
 
 - [哔哩哔哩：媛媛老师77](https://space.bilibili.com/2063388654) — 账号公开内容及简介可供核对。
-- [抖音：媛媛老师🌙（抖音号 yuanyuanbao07）](https://www.douyin.com/user/MS4wLjABAAAA) — 暂不确定可稳定使用的个人主页直达地址，建议通过抖音搜索账号ID“yuanyuanbao07”核对。账号公开简介特别提示本人无外网账号，谨防冒充。
+- [抖音：媛媛老师🌙（抖音号 yuanyuanbao07）](https://www.douyin.com/search/yuanyuanbao07?type=user) — 暂不确定可稳定使用的个人主页直达地址，建议通过抖音搜索账号ID“yuanyuanbao07”核对。账号公开简介特别提示本人无外网账号，谨防冒充。
 
 ## 编辑记录
 
