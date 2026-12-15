@@ -53,3 +53,18 @@ h1 { margin: 12px 0 18px; font-family: Georgia, "Songti SC", serif; font-size: c
   .grid { grid-template-columns: 1fr; }
   .hero { padding: 36px 0; }
 }
+
+/* People archive */
+.profile-heading { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 26px; align-items: start; margin: 26px 0 12px; }
+.profile-avatar { width: 148px; height: 148px; object-fit: cover; border-radius: 8px; border: 1px solid #e8e4da; background: #ebe6dc; }
+.avatar-placeholder { display: grid; place-items: center; color: #8c5945; background: #eee7dc; font-family: Georgia, "Songti SC", serif; font-size: 54px; }
+.profile-tags { margin: 10px 0; }
+.card-person { display: flex; align-items: center; gap: 14px; }
+.card-avatar { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; background: #ebe6dc; }
+.card-person h3 { margin: 5px 0 2px; }
+.card-description { margin-top: 16px !important; }
+.filter-label { display: block; margin: 0 0 -16px; color: #77786f; font-size: 13px; }
+.category-select { display: block; max-width: 240px; }
+.correction-note { margin-top: 38px; padding-top: 18px; border-top: 1px solid #dedbd2; font-size: 14px; }
+.correction-note a, .prose a { color: #a24f32; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .profile-heading { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; } .profile-avatar { width: 88px; height: 88px; } .avatar-placeholder { font-size: 34px; } }
