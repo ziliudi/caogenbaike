@@ -6,9 +6,10 @@ const heroes = defineCollection({
   schema: z.object({
     name: z.string(),
     nickname: z.string().optional(),
-    category: z.string().default("网络侠义"),
+    category: z.enum(["网络反诈", "消费打假", "调查揭露", "公益互助", "网络安全", "社区守护", "其他"]).default("其他"),
     description: z.string(),
     avatar: z.string().optional(),
+    avatarAlt: z.string().optional(),
     activeYears: z.string().optional(),
     location: z.string().optional(),
     featured: z.boolean().default(false),
