@@ -21,9 +21,13 @@ const events = (await getCollection("events", ({ data }) => !data.draft)).slice(
   </div>
   {heroes.length ? <div class="grid">
     {heroes.map((hero) => <a class="card" href={`/heroes/${hero.id}/`}>
-      <span class="tag">{hero.data.category}</span>
-      <h3>{hero.data.name}</h3>
-      <p>{hero.data.description}</p>
+      <div class="card-person">
+        {hero.data.avatar
+          ? <img class="card-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? ""} loading="lazy" />
+          : <span class="card-avatar avatar-placeholder" aria-hidden="true">{hero.data.name.slice(0, 1)}</span>}
+        <div><span class="tag">{hero.data.category}</span><h3>{hero.data.name}</h3></div>
+      </div>
+      <p class="card-description">{hero.data.description}</p>
     </a>)}
   </div> : <div class="empty">人物档案正在整理中。第一份人物资料即将到来。</div>}
 
