@@ -1,46 +1,88 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-const heroes = (await getCollection("heroes", ({ data }) => !data.draft)).slice(0, 3);
-const events = (await getCollection("events", ({ data }) => !data.draft)).slice(0, 3);
+
+const allHeroes = await getCollection("heroes", ({ data }) => !data.draft);
+const allEvents = await getCollection("events", ({ data }) => !data.draft);
+const heroes = allHeroes
+  .filter((hero) => hero.data.featured)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, "zh-CN"))
+  .slice(0, 3);
+const recentEvents = [...allEvents]
+  .sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? ""))
+  .slice(0, 4);
+const timelineEvents = [...allEvents]
+  .sort((a, b) => (a.data.date ?? "").localeCompare(b.data.date ?? ""))
+  .slice(-5);
+const heroNameById = new Map(allHeroes.map((hero) => [hero.id, hero.data.name]));
 ---
-<BaseLayout>
-  <section class="hero">
-    <div class="eyebrow">INTERNET GRASSROOTS HEROES</div>
+<BaseLayout title="草根百科｜网络有江湖，凡人亦有侠义" description="记录在互联网中仗义执言、揭露问题、帮助他人、推动事情向前的普通人，以及他们参与的重要事件。">
+  <section class="hero home-hero">
+    <div class="eyebrow">INTERNET GRASSROOTS ARCHIVE</div>
     <h1>网络有江湖，<br />凡人亦有侠义。</h1>
-    <p>这里记录那些在互联网中仗义执言、揭露问题、帮助他人、推动事情向前的人。无论他们是否出名，都值得被认真记下。</p>
+    <p>这里记录那些没有显赫背景，却愿意为别人站出来的人；也记录他们参与的事件、留下的证据，以及事情后来如何发展。</p>
     <div class="actions">
-      <a class="button" href="/heroes/">认识侠义之人</a>
-      <a class="button secondary" href="/about/">了解本站</a>
+      <a class="button" href="/heroes/">浏览人物档案</a>
+      <a class="button secondary" href="/events/">追踪事件记录</a>
     </div>
+    <div class="home-principle">不造神，不审判。记录行动，也尊重事实。</div>
   </section>
 
-  <div class="section-head">
-    <h2>人物档案</h2>
-    <a href="/heroes/">查看全部 →</a>
-  </div>
-  {heroes.length ? <div class="grid">
-    {heroes.map((hero) => <a class="card" href={`/heroes/${hero.id}/`}>
-      <div class="card-person">
-        {hero.data.avatar
-          ? <img class="card-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? ""} loading="lazy" />
-          : <span class="card-avatar avatar-placeholder" aria-hidden="true">{hero.data.name.slice(0, 1)}</span>}
-        <div><span class="tag">{hero.data.category}</span><h3>{hero.data.name}</h3></div>
-      </div>
-      <p class="card-description">{hero.data.description}</p>
-    </a>)}
-  </div> : <div class="empty">人物档案正在整理中。第一份人物资料即将到来。</div>}
+  <section class="archive-stats" aria-label="档案概况">
+    <div><strong>{allHeroes.length}</strong><span>人物档案</span></div>
+    <div><strong>{allEvents.length}</strong><span>事件记录</span></div>
+    <div><strong>{new Set(allEvents.map((event) => event.data.category)).size}</strong><span>事件类别</span></div>
+  </section>
 
-  <div class="section-head">
-    <h2>事件记录</h2>
-    <a href="/events/">查看全部 →</a>
-  </div>
-  {events.length ? <div class="grid">
-    {events.map((event) => <a class="card" href={`/events/${event.id}/`}>
-      <span class="tag">{event.data.category}</span>
-      <h3>{event.data.title}</h3>
-      <p>{event.data.summary}</p>
-    </a>)}
-  </div> : <div class="empty">事件档案正在整理中。</div>}
-  <div class="notice">本站关注的是有事实依据的善意行动。我们尊重隐私，不鼓励网暴、人肉搜索或未经核实的指控。</div>
+  <section class="home-section">
+    <div class="section-head">
+      <div><div class="eyebrow">THE PEOPLE</div><h2>人物档案</h2></div>
+      <a href="/heroes/">查看全部人物 →</a>
+    </div>
+    {heroes.length ? <div class="grid">
+      {heroes.map((hero) => <a class="card home-person-card" href={`/heroes/${hero.id}/`}>
+        <div class="card-person">
+          {hero.data.avatar
+            ? <img class="card-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? ""} loading="lazy" />
+            : <span class="card-avatar avatar-placeholder" aria-hidden="true">{hero.data.name.slice(0, 1)}</span>}
+          <div><span class="tag">{hero.data.category}</span><h3>{hero.data.name}</h3>{hero.data.nickname && <span class="muted">{hero.data.nickname}</span>}</div>
+        </div>
+        <p class="card-description">{hero.data.description}</p>
+      </a>)}
+    </div> : <div class="empty">人物档案正在整理中。</div>}
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <div><div class="eyebrow">THE STORIES</div><h2>最新事件</h2></div>
+      <a href="/events/">查看全部事件 →</a>
+    </div>
+    {recentEvents.length ? <div class="grid">
+      {recentEvents.map((event) => <a class="card event-card" href={`/events/${event.id}/`}>
+        <div class="event-card-top"><span class="tag">{event.data.category}</span><span class="meta">{event.data.date}</span></div>
+        <h3>{event.data.title}</h3>
+        <p>{event.data.summary}</p>
+        {event.data.participants.length > 0 && <div class="event-people">相关人物：{event.data.participants.map((slug) => heroNameById.get(slug) ?? slug).join("、")}</div>}
+      </a>)}
+    </div> : <div class="empty">事件档案正在整理中。</div>}
+  </section>
+
+  <section class="home-section timeline-section">
+    <div class="section-head">
+      <div><div class="eyebrow">TIMELINE</div><h2>事件时间线</h2></div>
+      <a href="/events/">进入事件档案 →</a>
+    </div>
+    {timelineEvents.length ? <ol class="home-timeline">
+      {timelineEvents.map((event) => <li>
+        <span class="timeline-date">{event.data.date ?? "时间待补充"}</span>
+        <div><a href={`/events/${event.id}/`} class="timeline-title">{event.data.title}</a><p>{event.data.summary}</p></div>
+      </li>)}
+    </ol> : <div class="empty">暂无可展示的时间线记录。</div>}
+  </section>
+
+  <section class="home-submit">
+    <div><div class="eyebrow">CONTRIBUTE</div><h2>你知道值得记录的人或事吗？</h2><p>欢迎提供公开资料、补充事件进展，或指出档案中的错误。每一条记录都应当经得起核对。</p></div>
+    <a class="button secondary" href="https://github.com/ziliudi/caogenbaike/issues">提交线索与纠错</a>
+  </section>
+  <div class="notice">本站关注有事实依据的善意行动。人物不因知名度自动成为英雄，事件也不因网络热度自动成为定论。我们尊重隐私，不鼓励网暴、人肉搜索或未经核实的指控。</div>
 </BaseLayout>
