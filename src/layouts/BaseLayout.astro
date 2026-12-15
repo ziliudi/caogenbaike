@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = "草根百科｜互联网侠义人物志", description = "记录在互联网中仗义执言、帮助他人、推动问题解决的普通人。" } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark">草</span>
+        <span>草根百科<small>记录互联网中的侠义之举</small></span>
+      </a>
+      <nav>
+        <a href="/heroes/">人物</a>
+        <a href="/events/">事件</a>
+        <a href="/about/">关于</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>草根百科 · 记录善意，尊重事实</p>
+      <p>人物与事件资料以公开来源为基础，欢迎补充与纠错。</p>
+    </footer>
+  </body>
+</html>
