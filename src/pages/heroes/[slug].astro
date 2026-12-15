@@ -7,6 +7,10 @@ export async function getStaticPaths() {
 }
 const { hero } = Astro.props;
 const { Content } = await render(hero);
+const allHeroes = await getCollection("heroes", ({ data }) => !data.draft);
+const relatedHeroes = (hero.data.relatedHeroes ?? [])
+  .map((slug) => allHeroes.find((item) => item.id === slug))
+  .filter(Boolean);
 ---
 <BaseLayout title={`${hero.data.name}｜草根百科`} description={hero.data.description}>
   <article class="prose profile">
@@ -25,6 +29,17 @@ const { Content } = await render(hero);
     <div class="meta">{hero.data.activeYears ? `活跃时间：${hero.data.activeYears}` : ""}{hero.data.location ? ` · 相关地区：${hero.data.location}` : ""}</div>
     <div class="notice">阅读提示：档案尽量依据可核验的公开资料整理。请留意正文对已证实事实、当事人陈述、媒体报道及待核实信息的区分。头像仅使用本人公开授权或明确允许转载的图片。</div>
     <Content />
+    {relatedHeroes.length > 0 && (
+      <section class="related-people">
+        <h2>类似人物</h2>
+        <p>这些人物在行动领域或公益方式上有相近之处，彼此并非隶属或合作关系的认定。</p>
+        <ul>
+          {relatedHeroes.map((person) => (
+            <li><a href={`/heroes/${person.id}/`}>{person.data.name}</a> — {person.data.description}</li>
+          ))}
+        </ul>
+      </section>
+    )}
     <p class="correction-note">发现事实错误、来源失效或需要补充？请通过 <a href="https://github.com/ziliudi/caogenbaike/issues/new">GitHub 提交纠错或补充</a>，附上档案链接和可靠依据。</p>
   </article>
 </BaseLayout>
