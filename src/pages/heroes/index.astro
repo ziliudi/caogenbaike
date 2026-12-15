@@ -2,28 +2,47 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 const heroes = await getCollection("heroes", ({ data }) => !data.draft);
+const categories = [...new Set(heroes.map((hero) => hero.data.category))].sort();
 ---
 <BaseLayout title="人物档案｜草根百科">
   <div class="eyebrow">PEOPLE</div>
   <h1 class="page-title">人物档案</h1>
-  <p class="intro">记录在互联网中帮助他人、揭露问题、仗义执言的普通人。</p>
+  <p class="intro">记录在互联网中帮助他人、揭露问题、仗义执言的普通人。分类仅用于整理，不代表对人物作价值排名。</p>
   <input class="search" id="hero-search" type="search" placeholder="搜索姓名、网名或关键词…" aria-label="搜索人物" />
+  <label class="filter-label" for="category-filter">按领域筛选</label>
+  <select class="search category-select" id="category-filter" aria-label="按领域筛选">
+    <option value="">全部领域</option>
+    {categories.map((category) => <option value={category}>{category}</option>)}
+  </select>
   {heroes.length ? <div class="grid" id="hero-grid">
-    {heroes.map((hero) => <a class="card hero-card" href={`/heroes/${hero.id}/`} data-search={`${hero.data.name} ${hero.data.nickname ?? ""} ${hero.data.category} ${hero.data.description}`.toLowerCase()}>
-      <span class="tag">{hero.data.category}</span>
-      <h3>{hero.data.name}</h3>
-      {hero.data.nickname && <p>网名：{hero.data.nickname}</p>}
-      <p>{hero.data.description}</p>
+    {heroes.map((hero) => <a class="card hero-card" href={`/heroes/${hero.id}/`} data-category={hero.data.category} data-search={`${hero.data.name} ${hero.data.nickname ?? ""} ${hero.data.category} ${hero.data.description}`.toLowerCase()}>
+      <div class="card-person">
+        {hero.data.avatar
+          ? <img class="card-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? ""} loading="lazy" />
+          : <span class="card-avatar avatar-placeholder" aria-hidden="true">{hero.data.name.slice(0, 1)}</span>}
+        <div><span class="tag">{hero.data.category}</span><h3>{hero.data.name}</h3>{hero.data.nickname && <p>网名：{hero.data.nickname}</p>}</div>
+      </div>
+      <p class="card-description">{hero.data.description}</p>
     </a>)}
-  </div> : <div class="empty">目前还没有公开人物档案。你可以通过 GitHub 添加第一份资料。</div>}
+  </div> : <div class="empty">目前还没有公开人物档案。欢迎通过投稿流程推荐值得记录的人物。</div>}
+  <p class="muted" id="no-results" hidden>没有找到符合条件的人物。</p>
   <script>
     const input = document.querySelector<HTMLInputElement>("#hero-search");
+    const filter = document.querySelector<HTMLSelectElement>("#category-filter");
     const cards = [...document.querySelectorAll<HTMLElement>(".hero-card")];
-    input?.addEventListener("input", () => {
-      const query = input.value.trim().toLowerCase();
+    const emptyMessage = document.querySelector<HTMLElement>("#no-results");
+    const applyFilters = () => {
+      const query = input?.value.trim().toLowerCase() ?? "";
+      const category = filter?.value ?? "";
+      let visible = 0;
       cards.forEach((card) => {
-        card.hidden = !card.dataset.search?.includes(query);
+        const match = (card.dataset.search ?? "").includes(query) && (!category || card.dataset.category === category);
+        card.hidden = !match;
+        if (match) visible++;
       });
-    });
+      if (emptyMessage) emptyMessage.hidden = visible > 0;
+    };
+    input?.addEventListener("input", applyFilters);
+    filter?.addEventListener("change", applyFilters);
   </script>
 </BaseLayout>
