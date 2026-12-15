@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const heroes = await getCollection("heroes", ({ data }) => !data.draft);
+---
+<BaseLayout title="人物档案｜草根百科">
+  <div class="eyebrow">PEOPLE</div>
+  <h1 class="page-title">人物档案</h1>
+  <p class="intro">记录在互联网中帮助他人、揭露问题、仗义执言的普通人。</p>
+  <input class="search" id="hero-search" type="search" placeholder="搜索姓名、网名或关键词…" aria-label="搜索人物" />
+  {heroes.length ? <div class="grid" id="hero-grid">
+    {heroes.map((hero) => <a class="card hero-card" href={`/heroes/${hero.id}/`} data-search={`${hero.data.name} ${hero.data.nickname ?? ""} ${hero.data.category} ${hero.data.description}`.toLowerCase()}>
+      <span class="tag">{hero.data.category}</span>
+      <h3>{hero.data.name}</h3>
+      {hero.data.nickname && <p>网名：{hero.data.nickname}</p>}
+      <p>{hero.data.description}</p>
+    </a>)}
+  </div> : <div class="empty">目前还没有公开人物档案。你可以通过 GitHub 添加第一份资料。</div>}
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#hero-search");
+    const cards = [...document.querySelectorAll<HTMLElement>(".hero-card")];
+    input?.addEventListener("input", () => {
+      const query = input.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        card.hidden = !card.dataset.search?.includes(query);
+      });
+    });
+  </script>
+</BaseLayout>
