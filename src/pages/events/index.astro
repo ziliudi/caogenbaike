@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const events = await getCollection("events", ({ data }) => !data.draft);
+---
+<BaseLayout title="事件档案｜草根百科">
+  <div class="eyebrow">EVENTS</div>
+  <h1 class="page-title">事件档案</h1>
+  <p class="intro">记录网络空间中值得回顾的互助、揭露、维权与公益行动。</p>
+  {events.length ? <div class="grid">
+    {events.map((event) => <a class="card" href={`/events/${event.id}/`}>
+      <span class="tag">{event.data.category}</span>
+      <h3>{event.data.title}</h3>
+      <p>{event.data.summary}</p>
+      {event.data.date && <p class="meta">{event.data.date}</p>}
+    </a>)}
+  </div> : <div class="empty">事件档案正在整理中。</div>}
+</BaseLayout>
