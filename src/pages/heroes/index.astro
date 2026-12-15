@@ -19,8 +19,8 @@ const categories = [...new Set(heroes.map((hero) => hero.data.category))].sort()
       <div class="card-person">
         {hero.data.avatar
           ? <img class="card-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? ""} loading="lazy" />
-          : <span class="card-avatar avatar-placeholder" aria-hidden="true">{hero.data.name.slice(0, 1)}</span>}
-        <div><span class="tag">{hero.data.category}</span><h3>{hero.data.name}</h3>{hero.data.nickname && <p>网名：{hero.data.nickname}</p>}</div>
+          : <span class="card-avatar avatar-placeholder" aria-hidden="true">{(hero.data.nickname || hero.data.name).slice(0, 1)}</span>}
+        <div><span class="tag">{hero.data.category}</span><h3>{hero.data.nickname || hero.data.name}</h3></div>
       </div>
       <p class="card-description">{hero.data.description}</p>
     </a>)}
