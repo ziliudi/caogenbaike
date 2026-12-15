@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  const events = await getCollection("events", ({ data }) => !data.draft);
+  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
+}
+const { event } = Astro.props;
+const { Content } = await render(event);
+---
+<BaseLayout title={`${event.data.title}｜草根百科`} description={event.data.summary}>
+  <article class="prose">
+    <div class="eyebrow">EVENT RECORD</div>
+    <h1 class="page-title">{event.data.title}</h1>
+    <p class="meta">{event.data.category}{event.data.date ? ` · ${event.data.date}` : ""}</p>
+    <p class="intro">{event.data.summary}</p>
+    <div class="notice">事件记录应尽量引用原始材料和可靠公开来源，并注明信息更新时间。涉及争议时，应呈现相关方回应。</div>
+    <Content />
+  </article>
+</BaseLayout>
