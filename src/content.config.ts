@@ -1,0 +1,30 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+const heroes = defineCollection({
+  loader: glob({ base: "./src/content/heroes", pattern: "**/*.md" }),
+  schema: z.object({
+    name: z.string(),
+    nickname: z.string().optional(),
+    category: z.string().default("网络侠义"),
+    description: z.string(),
+    avatar: z.string().optional(),
+    activeYears: z.string().optional(),
+    location: z.string().optional(),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false)
+  })
+});
+
+const events = defineCollection({
+  loader: glob({ base: "./src/content/events", pattern: "**/*.md" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string().optional(),
+    category: z.string().default("事件记录"),
+    summary: z.string(),
+    draft: z.boolean().default(false)
+  })
+});
+
+export const collections = { heroes, events };
