@@ -12,6 +12,7 @@ const heroes = defineCollection({
     avatarAlt: z.string().optional(),
     activeYears: z.string().optional(),
     location: z.string().optional(),
+    relatedHeroes: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false)
   })
