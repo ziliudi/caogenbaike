@@ -14,7 +14,7 @@ const recentEvents = [...allEvents]
 const timelineEvents = [...allEvents]
   .sort((a, b) => (a.data.date ?? "").localeCompare(b.data.date ?? ""))
   .slice(-5);
-const heroNameById = new Map(allHeroes.map((hero) => [hero.id, hero.data.name]));
+const heroNameById = new Map(allHeroes.map((hero) => [hero.id, hero.data.nickname || hero.data.name]));
 ---
 <BaseLayout title="草根百科｜网络有江湖，凡人亦有侠义" description="记录在互联网中仗义执言、揭露问题、帮助他人、推动事情向前的普通人，以及他们参与的重要事件。">
   <section class="hero home-hero">
