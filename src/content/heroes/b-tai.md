@@ -5,6 +5,9 @@ category: 消费打假
 description: 以市场消费监督、食品安全与消费避坑内容走红的短视频创作者，也持续开展公益帮扶。其与地方监管部门、商业机构的合作引发关于民间监督独立性的讨论。
 activeYears: 2018年至今
 location: 上海
+relatedHeroes:
+  - tie-tou
+  - kuangbiao-xiongdi
 featured: true
 draft: false
 ---
