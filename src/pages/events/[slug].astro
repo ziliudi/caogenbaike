@@ -19,7 +19,7 @@ const relatedHeroes = event.data.participants.map((slug) => heroById.get(slug)).
     <p class="intro">{event.data.summary}</p>
     {relatedHeroes.length > 0 && <section class="event-related">
       <h2>相关人物</h2>
-      <ul>{relatedHeroes.map((hero) => <li><a href={`/heroes/${hero.id}/`}>{hero.data.name}{hero.data.nickname ? `（${hero.data.nickname}）` : ""}</a></li>)}</ul>
+      <ul>{relatedHeroes.map((hero) => <li><a href={`/heroes/${hero.id}/`}>{hero.data.nickname || hero.data.name}</a></li>)}</ul>
     </section>}
     <div class="notice">阅读提示：本档案尽量区分当事人陈述、媒体调查、官方通报与司法结论。报道中的阶段性信息不代表案件已有最终结论；涉及个人隐私的信息不予公开。</div>
     <Content />
