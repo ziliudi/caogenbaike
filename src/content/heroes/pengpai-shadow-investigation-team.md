@@ -32,7 +32,7 @@ draft: false
 
 ## 代表事件
 
-- [哈尔滨濒死病猪屠宰与销售链条调查](../events/harbin-sick-pigs-investigation/)（以站点事件档案为准）。
+- [哈尔滨濒死病猪屠宰与销售链条调查](/events/harbin-sick-pigs-investigation/)（以站点事件档案为准）。
 
 ## 事实边界
 
@@ -44,7 +44,6 @@ draft: false
 ## 网络账号与公开入口
 
 - [澎湃新闻官方网站](https://www.thepaper.cn/)
-- [澎湃新闻“影子调查”栏目](https://www.thepaper.cn/channel_25951)
 
 以上为媒体及栏目公开入口，不代表团队成员的个人社交账号。
 
