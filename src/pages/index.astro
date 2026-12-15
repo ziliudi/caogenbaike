@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const heroes = (await getCollection("heroes", ({ data }) => !data.draft)).slice(0, 3);
+const events = (await getCollection("events", ({ data }) => !data.draft)).slice(0, 3);
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="eyebrow">INTERNET GRASSROOTS HEROES</div>
+    <h1>网络有江湖，<br />凡人亦有侠义。</h1>
+    <p>这里记录那些在互联网中仗义执言、揭露问题、帮助他人、推动事情向前的人。无论他们是否出名，都值得被认真记下。</p>
+    <div class="actions">
+      <a class="button" href="/heroes/">认识侠义之人</a>
+      <a class="button secondary" href="/about/">了解本站</a>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>人物档案</h2>
+    <a href="/heroes/">查看全部 →</a>
+  </div>
+  {heroes.length ? <div class="grid">
+    {heroes.map((hero) => <a class="card" href={`/heroes/${hero.id}/`}>
+      <span class="tag">{hero.data.category}</span>
+      <h3>{hero.data.name}</h3>
+      <p>{hero.data.description}</p>
+    </a>)}
+  </div> : <div class="empty">人物档案正在整理中。第一份人物资料即将到来。</div>}
+
+  <div class="section-head">
+    <h2>事件记录</h2>
+    <a href="/events/">查看全部 →</a>
+  </div>
+  {events.length ? <div class="grid">
+    {events.map((event) => <a class="card" href={`/events/${event.id}/`}>
+      <span class="tag">{event.data.category}</span>
+      <h3>{event.data.title}</h3>
+      <p>{event.data.summary}</p>
+    </a>)}
+  </div> : <div class="empty">事件档案正在整理中。</div>}
+  <div class="notice">本站关注的是有事实依据的善意行动。我们尊重隐私，不鼓励网暴、人肉搜索或未经核实的指控。</div>
+</BaseLayout>
