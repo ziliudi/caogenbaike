@@ -24,6 +24,7 @@ const events = defineCollection({
     date: z.string().optional(),
     category: z.string().default("事件记录"),
     summary: z.string(),
+    participants: z.array(z.string()).default([]),
     draft: z.boolean().default(false)
   })
 });
