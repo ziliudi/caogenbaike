@@ -9,13 +9,22 @@ const { hero } = Astro.props;
 const { Content } = await render(hero);
 ---
 <BaseLayout title={`${hero.data.name}｜草根百科`} description={hero.data.description}>
-  <article class="prose">
-    <div class="eyebrow">HERO PROFILE</div>
-    <h1 class="page-title">{hero.data.name}</h1>
-    {hero.data.nickname && <p class="meta">网络昵称：{hero.data.nickname}</p>}
-    <p class="intro">{hero.data.description}</p>
-    <div class="meta">{hero.data.category}{hero.data.activeYears ? ` · 活跃时间：${hero.data.activeYears}` : ""}{hero.data.location ? ` · 地区：${hero.data.location}` : ""}</div>
-    <div class="notice">档案内容应以可核验的公开资料为依据。请区分已证实事实、当事人陈述与尚待核实的信息。</div>
+  <article class="prose profile">
+    <div class="eyebrow">HERO PROFILE / 人物档案</div>
+    <div class="profile-heading">
+      {hero.data.avatar
+        ? <img class="profile-avatar" src={hero.data.avatar} alt={hero.data.avatarAlt ?? `${hero.data.name}头像`} />
+        : <div class="profile-avatar avatar-placeholder" aria-label="暂无头像">{hero.data.name.slice(0, 1)}</div>}
+      <div>
+        <h1 class="page-title">{hero.data.name}</h1>
+        {hero.data.nickname && <p class="meta">网络昵称：{hero.data.nickname}</p>}
+        <p class="intro">{hero.data.description}</p>
+        <div class="profile-tags"><span class="tag">{hero.data.category}</span></div>
+      </div>
+    </div>
+    <div class="meta">{hero.data.activeYears ? `活跃时间：${hero.data.activeYears}` : ""}{hero.data.location ? ` · 相关地区：${hero.data.location}` : ""}</div>
+    <div class="notice">阅读提示：档案尽量依据可核验的公开资料整理。请留意正文对已证实事实、当事人陈述、媒体报道及待核实信息的区分。头像仅使用本人公开授权或明确允许转载的图片。</div>
     <Content />
+    <p class="correction-note">发现事实错误、来源失效或需要补充？请通过 <a href="https://github.com/ziliudi/caogenbaike/issues/new">GitHub 提交纠错或补充</a>，附上档案链接和可靠依据。</p>
   </article>
 </BaseLayout>
